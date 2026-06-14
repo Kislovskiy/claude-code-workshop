@@ -5,15 +5,16 @@
 \usepackage{tikz}
 \usepackage[hidelinks,colorlinks=true,urlcolor=blue!50!black,linkcolor=blue!50!black]{hyperref}
 \usepackage{graphicx}
+\usepackage{standalone}
 \usepackage{enumitem}
-% Artefact brand colors
-\definecolor{artefact-haiti}{RGB}{10,17,40}
-\definecolor{artefact-heliotrope}{RGB}{171,98,253}
-\definecolor{artefact-cerise}{RGB}{207,42,186}
-% 50% tints (mixed with white) for diagram fills
-\colorlet{artefact-haiti-tint}{artefact-haiti!10!white}
-\colorlet{artefact-heliotrope-tint}{artefact-heliotrope!10!white}
-\colorlet{artefact-cerise-tint}{artefact-cerise!10!white}
+\input{colors-artefact}
+\input{harness-defs}
+% Override Anthropic color names with Artefact pale equivalents for the harness diagram
+\colorlet{AntiqueBrass}{artefact-heliotrope}
+\colorlet{Cararra}{artefact-haiti-tint}
+\colorlet{CodGray}{artefact-haiti}
+
+
 \setlength{\parindent}{0pt}
 \setcounter{secnumdepth}{0}
 \pagenumbering{gobble}
@@ -37,16 +38,16 @@
       \def\aiw{2.6}  \def\aih{1.5}
       \def\mlw{1.85} \def\mlh{1.0}
       \def\dlw{1.25} \def\dlh{0.42}
-      % Outer box: AI (Haiti tint)
-      \draw[nestbox, fill=artefact-haiti-tint] (-\aiw,-\aih) rectangle (\aiw,\aih);
+      % Outer box: AI
+      \draw[nestbox] (-\aiw,-\aih) rectangle (\aiw,\aih);
       \node[anchor=north west, font=\scriptsize] at (-\aiw+0.12,\aih-0.12)
         {Artificial intelligence (AI)};
-      % Middle box: Machine learning (Heliotrope tint)
-      \draw[nestbox, fill=artefact-heliotrope-tint] (-\mlw,-\mlh) rectangle (\mlw,\mlh);
+      % Middle box: Machine learning
+      \draw[nestbox] (-\mlw,-\mlh) rectangle (\mlw,\mlh);
       \node[anchor=north west, font=\scriptsize] at (-\mlw+0.12,\mlh-0.12)
         {Machine learning};
-      % Inner box: Deep learning (Cerise tint)
-      \draw[nestbox, fill=artefact-cerise-tint] (-\dlw,-\dlh) rectangle (\dlw,\dlh);
+      % Inner box: Deep learning
+      \draw[nestbox] (-\dlw,-\dlh) rectangle (\dlw,\dlh);
       \node[font=\scriptsize] at (0,0) {Deep learning};
     \end{tikzpicture}%
   }
@@ -54,10 +55,12 @@
 
   \textbf{Deep learning} is a subcategory of machine learning focused on implementing deep neural networks. \textbf{Machine learning} is a subcategory of AI concerned with algorithms that learn from data. \textbf{AI} is the broader concept of machines performing tasks that typically require human intelligence.
 
-  {\scriptsize Source: \href{https://learning.oreilly.com/library/view/build-a-large/9781633437166/}{\textit{Build a Large Language Model (From Scratch)}} by \href{https://learning.oreilly.com/search/?query=author\%3A\%22Sebastian+Raschka\%22\&sort=relevance\&highlight=true}{Sebastian Raschka}, Manning Publications (2024).}
+  {\scriptsize [1]}
 
   \begin{center}
-    \includegraphics[width=\columnwidth]{resources/claude_harness.png}
+    % \includegraphics[width=\columnwidth]{resources/claude_harness.png}
+    \includestandalone[width=\columnwidth]{harness}\\[2pt]
+    {\scriptsize \textbf{The Claude Code harness} \href{https://claude.com/blog/how-claude-code-works-in-large-codebases-best-practices-and-where-to-start}{[2]}}
   \end{center}
 
 
@@ -260,6 +263,12 @@
   \begin{quote}
   {\small\textit{``Use a subagent to review the diff against PLAN.md. Check requirements, edge case tests, and scope. Report gaps, not style preferences.''}}
   \end{quote}
+
+  \section{References}
+  \begin{itemize}[noitemsep, topsep=2pt, leftmargin=*]
+    \item[{[1]}] \href{https://learning.oreilly.com/library/view/build-a-large/9781633437166/}{\textit{Build a Large Language Model (From Scratch)}} by \href{https://learning.oreilly.com/search/?query=author\%3A\%22Sebastian+Raschka\%22\&sort=relevance\&highlight=true}{Sebastian Raschka}, Manning Publications (2024).
+    \item[{[2]}] \href{https://claude.com/blog/how-claude-code-works-in-large-codebases-best-practices-and-where-to-start}{\textit{How Claude Code works in large codebases: best practices and where to start}} --- Anthropic Blog.
+  \end{itemize}
 
   \section{Resources}
   \begin{itemize}[noitemsep, topsep=2pt, leftmargin=*]
