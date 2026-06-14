@@ -33,3 +33,8 @@ Thumbs.db
 
 # Facilitator notes
 FACILITATOR.md
+
+*.aux
+*.log
+*.out
+main.pdf
