@@ -7,12 +7,9 @@
 \usepackage{graphicx}
 \usepackage{standalone}
 \usepackage{enumitem}
-\input{colors-artefact}
+\usepackage{tabularx}
+\input{colors-anthropic}
 \input{harness-defs}
-% Override Anthropic color names with Artefact pale equivalents for the harness diagram
-\colorlet{AntiqueBrass}{artefact-heliotrope}
-\colorlet{Cararra}{artefact-haiti-tint}
-\colorlet{CodGray}{artefact-haiti}
 
 
 % \setlength{\parindent}{0pt}
@@ -28,125 +25,87 @@
   
   \section{Key Concepts}
 
-  Here we arrange terminology to build a mental model of Claude ecosystem.
-  
-  The terms below trace the ideas behind Claude Code, from foundational AI concepts to the agent loop it runs.
+  While applications like Claude may seem to have come out of nowhere, they are the culmination of decades of technology advancements, with the first language models emerging in the 1950s.
+  Here we focus on fundamental building blocks of AI terminology.
 
-  Claude Code is a coding tool that reads your codebase, edits files, runs commands, and integrates with your development tools --- all driven by an AI that plans and acts on its own.
+  \textbf{AI} is the field of creating computer systems capable of performing tasks that usually require human intelligence.
+  \textsuperscript{\hyperlink{ref1}{[1]}}
+  Claude is an AI application that reasons, plans, and acts autonomously.
 
-  {\small\textbf{AI} is the field of creating computer systems capable of performing tasks that usually require human intelligence.
-  Claude Code is an AI system that reasons, plans, and acts on your codebase autonomously.\textsuperscript{\hyperlink{ref1}{[1]}}
+  \textbf{LLM} is a neural network designed to understand, generate, and respond to human-like text.
+  The outputs of LLMs are open-ended, that's why they are called generative, hence the term \textbf{generative AI}.
 
-  \textbf{Machine learning} is a subfield of AI that enables computers to learn from data and make predictions or decisions without being explicitly programmed.
-  It is the technique used to train Claude on vast amounts of text and code.\textsuperscript{\hyperlink{ref1}{[1]}}
+  \textbf{Token} is a basic unit of a language model.
 
-  \textbf{Deep learning} is a subfield of machine learning that stacks many layers of simple computations, loosely inspired by the brain, to recognise complex patterns.
-  It is the specific architecture that gives Claude the ability to understand and generate language and code.\textsuperscript{\hyperlink{ref1}{[1]}}
+  \includegraphics[width=\columnwidth]{resources/llms.png}
 
-  \textbf{LLM} is a deep learning model trained on so much text and code that it learns grammar, facts, and reasoning from patterns alone --- without anyone writing the rules.
-  Claude is the LLM at the core of Claude Code.\textsuperscript{\hyperlink{ref1}{[1]}}
+  \textbf{Agent} is a software system built around one or more models, with added capabilities like memory, planning, and tool use that allow it to act autonomously in the real world with minimal or no human intervention.\textsuperscript{\hyperlink{ref6}{[6]}}
+  Claude operates as an agent in \textbf{an agentic loop}, where it continuously gathers context, takes actions, and verifies results until the task is complete.\textsuperscript{\hyperlink{ref4}{}}
 
-  \textbf{Augmented LLM} is an LLM extended with tools, access to external information, and memory.
-  It is the foundation that allows Claude Code to read files, run commands, and act on the world rather than just respond.\textsuperscript{\hyperlink{ref3}{[3]}}
+  \textbf{MCP} (Model Context Protocol) exists because every AI tool previously needed its own custom integration with every external service --- an $M \times N$ problem.
+  MCP solves this with a single open standard: any agent speaks MCP on one side, any tool exposes MCP on the other, so $M + N$ integrations replace $M \times N$.
+  It is how Claude Code connects to databases, APIs, and tools like Figma or Notion through a unified interface.\textsuperscript{\hyperlink{ref2}{[2]}}
 
-  \textbf{Agentic workflow} is a scripted sequence of LLM calls where each step is written out in advance by a programmer.
-  It is useful when the task structure is known in advance and each step can be predefined.\textsuperscript{\hyperlink{ref3}{[3]}}
-
-  \textbf{Agent} is a setup where the LLM decides which tools to use and in what order, rather than following a fixed script written by a programmer.
-  Claude Code operates as an agent: it plans and executes steps on its own.\textsuperscript{\hyperlink{ref3}{[3]}}
-
-  \textbf{Agentic loop} is the repeating execution cycle of Claude Code: \textit{gather context}, \textit{take action}, \textit{verify results} --- repeated until the task is complete or you intervene.\textsuperscript{\hyperlink{ref4}{[4]}}
-
-  \textbf{MCP} is a standard protocol for connecting agents to external tools, data sources, and services.
-  It is how Claude Code integrates with databases, APIs, and tools like Figma or Notion through a single interface.\textsuperscript{\hyperlink{ref3}{[3]}}
-
-  \textbf{Harness} is everything you configure to control how Claude Code behaves: CLAUDE.md, hooks, skills, and MCP.
-  Together they give Claude the knowledge, rules, and capabilities it needs for your specific project.\textsuperscript{\hyperlink{ref2}{[2]}}}
+  \textbf{Harness} has evolved from ad-hoc glue code into a formal engineering discipline for configuring how Claude behaves. Primitives such as \texttt{CLAUDE.md}, hooks, skills, and MCP give Claude the knowledge, rules, and capabilities it needs for a specific project.\textsuperscript{\hyperlink{ref4}{}}
 
   \begin{center}
     % \includegraphics[width=\columnwidth]{resources/claude_harness.png}
     \includestandalone[width=\columnwidth]{harness}\\[2pt]
-    {\scriptsize \textbf{The Claude Code harness} \href{https://claude.com/blog/how-claude-code-works-in-large-codebases-best-practices-and-where-to-start}{[2]}}
+    {\scriptsize \textbf{The Claude Code harness} \href{https://claude.com/blog/how-claude-code-works-in-large-codebases-best-practices-and-where-to-start}{[4]}}
   \end{center}
 
-  \begin{center}
-  \resizebox{\columnwidth}{!}{%
-    \begin{tikzpicture}[
-      node distance=0.45cm and 0.5cm,
-      mainbox/.style={draw, rounded corners=5pt, fill=artefact-heliotrope-tint,
-                      font=\small\bfseries, text centered,
-                      minimum width=2.3cm, minimum height=0.85cm},
-      greybox/.style={draw, rounded corners=5pt, fill=artefact-haiti-tint,
-                      font=\small, text centered,
-                      minimum width=1.7cm, minimum height=0.85cm},
-      youbox/.style={draw=artefact-cerise, rounded corners=5pt,
-                     fill=artefact-cerise-tint, font=\scriptsize, text centered,
-                     minimum width=2.1cm},
-    ]
-      \node[greybox] (prompt) {Your prompt};
-      \node[mainbox, right=of prompt] (gather) {Gather context};
-      \node[mainbox, right=of gather] (act) {Take action};
-      \node[mainbox, right=of act] (verify) {Verify results};
-      \node[greybox, right=of verify] (done) {Done};
+  % \begin{center}
+  % \resizebox{\columnwidth}{!}{%
+  %   \begin{tikzpicture}[
+  %     node distance=0.45cm and 0.5cm,
+  %     mainbox/.style={draw, rounded corners=5pt, fill=artefact-heliotrope-tint,
+  %                     font=\small\bfseries, text centered,
+  %                     minimum width=2.3cm, minimum height=0.85cm},
+  %     greybox/.style={draw, rounded corners=5pt, fill=artefact-haiti-tint,
+  %                     font=\small, text centered,
+  %                     minimum width=1.7cm, minimum height=0.85cm},
+  %     youbox/.style={draw=artefact-cerise, rounded corners=5pt,
+  %                    fill=artefact-cerise-tint, font=\scriptsize, text centered,
+  %                    minimum width=2.1cm},
+  %   ]
+  %     \node[greybox] (prompt) {Your prompt};
+  %     \node[mainbox, right=of prompt] (gather) {Gather context};
+  %     \node[mainbox, right=of gather] (act) {Take action};
+  %     \node[mainbox, right=of act] (verify) {Verify results};
+  %     \node[greybox, right=of verify] (done) {Done};
 
-      % Dashed agentic loop box
-      \node[draw=artefact-heliotrope, dashed, line width=0.5pt, rounded corners=8pt,
-            fit=(gather)(act)(verify), inner sep=8pt] (loopbox) {};
-      \node[font=\scriptsize, text=artefact-heliotrope, anchor=north east, inner sep=2pt]
-        at (loopbox.north east) {agentic loop};
+  %     % Dashed agentic loop box
+  %     \node[draw=artefact-heliotrope, dashed, line width=0.5pt, rounded corners=8pt,
+  %           fit=(gather)(act)(verify), inner sep=8pt] (loopbox) {};
+  %     \node[font=\scriptsize, text=artefact-heliotrope, anchor=north east, inner sep=2pt]
+  %       at (loopbox.north east) {agentic loop};
 
-      % Main flow arrows
-      \draw[->, artefact-haiti, thick] (prompt) -- (gather);
-      \draw[->, artefact-haiti, thick] (gather) -- (act);
-      \draw[->, artefact-haiti, thick] (act) -- (verify);
-      \draw[->, artefact-haiti, thick] (verify) -- (done);
+  %     % Main flow arrows
+  %     \draw[->, artefact-haiti, thick] (prompt) -- (gather);
+  %     \draw[->, artefact-haiti, thick] (gather) -- (act);
+  %     \draw[->, artefact-haiti, thick] (act) -- (verify);
+  %     \draw[->, artefact-haiti, thick] (verify) -- (done);
 
-      % Cerise repeat arrow below
-      \draw[->, artefact-cerise, line width=1.2pt]
-        (verify.south) -- ++(0,-0.45) -| (gather.south)
-        node[near start, below, font=\scriptsize, text=black] {repeat};
+  %     % Cerise repeat arrow below
+  %     \draw[->, artefact-cerise, line width=1.2pt]
+  %       (verify.south) -- ++(0,-0.45) -| (gather.south)
+  %       node[near start, below, font=\scriptsize, text=black] {repeat};
 
-      % You box bottom-left
-      \node[youbox, below=1.5cm of prompt, xshift=0.3cm] (you)
-        {\parbox{1.9cm}{\centering You: interrupt, steer,\\ or add context}};
+  %     % You box bottom-left
+  %     \node[youbox, below=1.5cm of prompt, xshift=0.3cm] (you)
+  %       {\parbox{1.9cm}{\centering You: interrupt, steer,\\ or add context}};
 
-      % Dashed cerise arrow from you to loop bottom
-      \draw[->, dashed, artefact-cerise, line width=1pt]
-        (you.east) -| ($(act.south)+(0,-0.45)$);
+  %     % Dashed cerise arrow from you to loop bottom
+  %     \draw[->, dashed, artefact-cerise, line width=1pt]
+  %       (you.east) -| ($(act.south)+(0,-0.45)$);
 
-    \end{tikzpicture}%
-  }
-  \end{center}
+  %   \end{tikzpicture}%
+  % }
+  % \end{center}
 
-  \section[Essential Commands]{\qrcode{https://code.claude.com/docs/en/quickstart\#essential-commands} Essential Commands}
+  
 
-  \textbf{Shell commands} {\footnotesize(run from terminal)}
-
-  {\small\begin{tabular}{@{}ll}
-    \texttt{claude} & Start interactive mode \\
-    \texttt{claude "task"} & Run a one-time task \\
-    \texttt{claude -p "query"} & One-off query, then exit  \\
-    \texttt{claude -c} & Continue recent conversation  \\
-    \texttt{claude -r} & Resume previous conversation  \\
-    \texttt{cat f | claude} & Pipe file contents to Claude \\
-  \end{tabular}}
-
-  \textbf{Session commands} {\footnotesize(inside Claude Code)}
-
-  {\small\begin{tabular}{@{}ll}
-    \texttt{/help} & Show help and available commands \\
-    \texttt{/clear} & Start a new session with empty context; previous session stays on disk \\
-    \texttt{/exit} or Ctrl+D & Exit Claude Code \\
-    \texttt{/rename} & \\
-    \texttt{/rewind} & Restore to a checkpoint \\
-    \texttt{/compact [focus]} & Compress conversation history \\
-    \texttt{/btw "question"} & Side question (not stored) \\
-    \texttt{/goal} & Set a condition to work toward \\
-  \end{tabular}}
-
-  {\footnotesize See \href{https://code.claude.com/docs/en/cli-reference}{CLI reference} for all shell flags and \href{https://code.claude.com/docs/en/commands}{commands reference} for all session commands.}
-
-  \section[Best Practices]{\qrcode{https://code.claude.com/docs/en/best-practices} Best Practices}
+  \section[The AI coding Assistant Safety Recall Notice]{The AI coding Assistant Safety Recall Notice\textsuperscript{\hyperlink{ref5}{[5]}}}
 
   \begin{itemize}
     \item Understand before generating. Never have the AI assistant generate code you don't understand. You always need the knowledge necessary to know whether the code is correct.
@@ -156,7 +115,49 @@
     \item Diff is your friend. Since you're using version control and you commit frequently, you can easily see what the AI changed with \texttt{git diff}.
   \end{itemize}
 
-  Most best practices stem from one constraint: Claude's \textbf{context window fills up fast}, and performance degrades as it fills.
+  \section[Essential Commands]{\qrcode{https://code.claude.com/docs/en/quickstart\#essential-commands} Essential Commands}
+
+  \textbf{Shell commands} {\footnotesize(run from terminal)}
+
+  {\footnotesize\begin{tabular}{@{}p{3.0cm}p{5.5cm}@{}}
+    \texttt{claude} & Start interactive mode \\
+    \texttt{claude -p "query"} & One-off query, then exit \\
+    \texttt{claude -c} & Continue recent conversation \\
+    \texttt{cat f | claude} & Pipe file contents to Claude \\
+  \end{tabular}}
+
+  \textbf{Session commands} {\footnotesize(inside Claude Code)}
+
+  {\footnotesize\begin{tabular}{@{}p{1.2cm}p{7.0cm}@{}}
+    \texttt{/exit} & Exit Claude Code \\
+    \texttt{/help} & Show help and available commands \\
+    \texttt{/model} & Set the AI model for Claude Code \\
+    \texttt{/rename} & Rename the current conversation \\
+    \texttt{/context} & Visualize current context usage as a colored grid \\
+    \texttt{/compact} & Free up context by summarizing the conversation \\
+    \texttt{/clear} & Start a new session with empty context; previous session stays on disk \\
+    \texttt{/skills} & List available skills \\
+    \texttt{/btw "question"} & Side question (not stored) \\
+    \texttt{/goal} & Set a goal Claude checks before stopping \\
+  \end{tabular}}
+
+  {\footnotesize See \href{https://code.claude.com/docs/en/cli-reference}{CLI reference} for all shell flags and \href{https://code.claude.com/docs/en/commands}{commands reference} for all session commands.}
+
+  \section[Best Practices]{\qrcode{https://code.claude.com/docs/en/best-practices} Best Practices}
+
+  \subsection{Avoid common failure patterns}
+  \begin{itemize}[noitemsep, topsep=2pt, leftmargin=*]
+    \item \textbf{Kitchen sink session.} Mix unrelated tasks --- context fills with noise.
+    \textbf{Fix:} \texttt{/clear} between unrelated tasks.
+    \item \textbf{Correcting over and over.} Context polluted with failed approaches.
+    \textbf{Fix:} After two failed corrections, \texttt{/clear} and write a better prompt.
+    \item \textbf{Over-specified CLAUDE.md.} Rules get lost in noise.
+    \textbf{Fix:} Ruthlessly prune; convert deterministic rules to hooks.
+    \item \textbf{Trust-then-verify gap.} Plausible but edge-case-missing implementation.
+    \textbf{Fix:} Always provide verification (tests, scripts, screenshots).
+    \item \textbf{Infinite exploration.} Claude reads hundreds of files, filling context.
+    \textbf{Fix:} Scope investigations narrowly or delegate to subagents.
+  \end{itemize}
 
   \subsection{Give Claude a way to verify its work}
   \begin{itemize}[noitemsep, topsep=2pt, leftmargin=*]
@@ -186,51 +187,6 @@
     \item Give URLs for docs; use \texttt{/permissions} to allowlist frequent domains
   \end{itemize}
 
-  \subsection{Avoid common failure patterns}
-  \begin{itemize}[noitemsep, topsep=2pt, leftmargin=*]
-    \item \textbf{Kitchen sink session.} Mix unrelated tasks --- context fills with noise.
-    \textbf{Fix:} \texttt{/clear} between unrelated tasks.
-    \item \textbf{Correcting over and over.} Context polluted with failed approaches.
-    \textbf{Fix:} After two failed corrections, \texttt{/clear} and write a better prompt.
-    \item \textbf{Over-specified CLAUDE.md.} Rules get lost in noise.
-    \textbf{Fix:} Ruthlessly prune; convert deterministic rules to hooks.
-    \item \textbf{Trust-then-verify gap.} Plausible but edge-case-missing implementation.
-    \textbf{Fix:} Always provide verification (tests, scripts, screenshots).
-    \item \textbf{Infinite exploration.} Claude reads hundreds of files, filling context.
-    \textbf{Fix:} Scope investigations narrowly or delegate to subagents.
-  \end{itemize}
-
-  \subsection{Configure Your Environment}
-
-  \textbf{CLAUDE.md} \href{https://code.claude.com/docs/en/memory}{{\footnotesize[docs]}} --- Run \texttt{/init} to generate. Include bash commands, code style, and workflow rules. Keep it concise --- bloated files cause instructions to be ignored.
-
-  {\footnotesize Locations: \texttt{\textasciitilde/.claude/CLAUDE.md} (global), \texttt{./CLAUDE.md} (project, commit to git), \texttt{./CLAUDE.local.md} (personal, gitignore). Import other files with \texttt{@path/to/file}.}
-
-  \textbf{Hooks} \href{https://code.claude.com/docs/en/hooks}{{\footnotesize[docs]}} --- Deterministic scripts at specific workflow points. Unlike CLAUDE.md instructions, hooks are \textit{guaranteed} to run. Configure in \texttt{.claude/settings.json}; browse with \texttt{/hooks}.
-
-  \textbf{Skills} \href{https://code.claude.com/docs/en/skills}{{\footnotesize[docs]}} --- Create \texttt{SKILL.md} in \texttt{.claude/skills/} for domain knowledge and repeatable workflows. Invoked automatically when relevant, or explicitly with \texttt{/skill-name}.
-
-  \textbf{Subagents} \href{https://code.claude.com/docs/en/sub-agents}{{\footnotesize[docs]}} --- Define specialized agents in \texttt{.claude/agents/} with their own tools and context window. Delegate with: \textit{``Use a subagent to review this code.''}
-
-  \textbf{MCP servers} --- Run \texttt{claude mcp add} to connect Notion, Figma, databases, etc.
-
-  \textbf{Permissions} --- Use \textbf{auto mode} (classifier), \texttt{/permissions} (allowlist), or \texttt{/sandbox} (OS isolation) to reduce interruptions.
-
- \begin{itemize}[noitemsep, topsep=2pt, leftmargin=*]
-    \item \textbf{Esc} --- Stop Claude mid-action; context preserved, redirect freely
-    \item \textbf{Esc+Esc} / \texttt{/rewind} --- Restore conversation or code to any checkpoint
-    \item \texttt{/clear} --- Reset context between unrelated tasks
-    \item \texttt{/compact [focus]} --- Compress history; e.g.\ \texttt{/compact Focus on API changes}
-    \item \texttt{/btw "question"} --- Side question that never enters conversation history
-    \item \texttt{claude --continue} --- Resume most recent session
-    \item \texttt{claude --resume} --- Choose from session list
-    \item \texttt{/rename} --- Name sessions like branches (\texttt{oauth-migration})
-  \end{itemize}
-
-  Use \textbf{subagents for investigation}: \textit{``use subagents to investigate X''} --- they explore in a separate context and report back summaries, keeping your main context clean.
-
-  After two failed corrections on the same issue, \texttt{/clear} and start fresh.
-
   \subsection{Communicate Effectively}
 
   \textbf{Ask codebase questions} --- Use Claude like a senior engineer: \textit{``How does logging work?''}, \textit{``What edge cases does CustomerOnboarding handle?''}, \textit{``Why does line 333 call foo() instead of bar()?''}
@@ -241,45 +197,28 @@
   \end{quote}
   Start a fresh session to implement from the spec.
 
-  \subsection{Automate and Scale}
-
-  \textbf{Non-interactive mode:} \texttt{claude -p "prompt"} for CI, pre-commit hooks, scripts.
-
-  {\small\begin{tabular}{@{}ll}
-    \texttt{--output-format json} & Structured output for scripts \\
-    \texttt{--output-format stream-json} & Streaming / real-time processing \\
-    \texttt{--allowedTools "Edit,Bash(*)"} & Scope permissions for batch runs \\
-    \texttt{--permission-mode auto} & Classifier-based approvals \\
-  \end{tabular}}
-
-  \textbf{Fan out across files} --- Loop \texttt{claude -p} over a task list for bulk migrations. Test on 2--3 files first, then scale. Use \texttt{--allowedTools} to restrict actions.
-
-  \textbf{Parallel sessions} --- Use worktrees, the desktop app, or the web UI. \textbf{Writer/Reviewer pattern}: Session A implements; Session B reviews in fresh context.
-
-  \textbf{Adversarial review step} --- Before treating a task as done:
-  \begin{quote}
-  {\small\textit{``Use a subagent to review the diff against PLAN.md. Check requirements, edge case tests, and scope. Report gaps, not style preferences.''}}
-  \end{quote}
-
   \section{References}
   \begin{itemize}[noitemsep, topsep=2pt, leftmargin=*]
     \item[{\hypertarget{ref1}{}[1]}] \href{https://learning.oreilly.com/library/view/build-a-large/9781633437166/}{\textit{Build a Large Language Model (From Scratch)}} by \href{https://learning.oreilly.com/search/?query=author\%3A\%22Sebastian+Raschka\%22\&sort=relevance\&highlight=true}{Sebastian Raschka}, Manning Publications (2024).
-    \item[{\hypertarget{ref2}{}[2]}] \href{https://claude.com/blog/how-claude-code-works-in-large-codebases-best-practices-and-where-to-start}{\textit{How Claude Code works in large codebases: best practices and where to start}} --- Anthropic Blog.
-    \item[{\hypertarget{ref3}{}[3]}] \href{https://www.anthropic.com/engineering/building-effective-agents}{\textit{Building effective agents}} --- Anthropic Engineering Blog.
-    \item[{\hypertarget{ref4}{}[4]}] \href{https://code.claude.com/docs/en/how-claude-code-works}{\textit{How Claude Code works}} --- Claude Code Docs.
+    \item[{\hypertarget{ref2}{}[2]}] \href{https://www.anthropic.com/engineering/building-effective-agents}{\textit{Building effective agents}} --- Anthropic Engineering Blog (Dec 2024).
+    \item[{\hypertarget{ref3}{}[3]}] \href{https://code.claude.com/docs/en/how-claude-code-works}{\textit{How Claude Code works}} --- Claude Code Docs.
+    \item[{\hypertarget{ref4}{}[4]}] \href{https://claude.com/blog/how-claude-code-works-in-large-codebases-best-practices-and-where-to-start}{\textit{How Claude Code works in large codebases: best practices and where to start}} --- Anthropic Blog (May 2026).
+    \item[{\hypertarget{ref5}{}[5]}] \href{https://learning.oreilly.com/library/view/the-developers-guide/0642572230333/}{\textit{The Developer's Guide to AI}} by \href{https://learning.oreilly.com/search/?query=author\%3A\%22Jacob+Orshalick\%22\&sort=relevance\&highlight=true}{Jacob Orshalick}, \href{https://learning.oreilly.com/search/?query=author\%3A\%22Jerry+M.+Reghunadh\%22\&sort=relevance\&highlight=true}{Jerry M.~Reghunadh}, and \href{https://learning.oreilly.com/search/?query=author\%3A\%22Danny+Thompson\%22\&sort=relevance\&highlight=true}{Danny Thompson}, No Starch Press (June 2026).
+    \item[{\hypertarget{ref6}{}[6]}] \href{https://learning.oreilly.com/library/view/practical-ai-security/0642572230326/}{\textit{Practical AI Security}} by \href{https://learning.oreilly.com/search/?query=author\%3A\%22Harriet+Farlow\%22\&sort=relevance\&highlight=true}{Harriet Farlow}, No Starch Press (June 2026).
   \end{itemize}
 
   \section{Resources}
   \begin{itemize}[noitemsep, topsep=2pt, leftmargin=*]
     \item \href{https://code.claude.com/docs/en/overview}{Claude Code Docs overview}
-    \item \href{https://code.claude.com/docs/en/how-claude-code-works}{How Claude Code works}
     \item \href{https://code.claude.com/docs/en/common-workflows}{Common workflows (debugging, PRs, testing)}
     \item \href{https://code.claude.com/docs/en/features-overview}{Extend Claude Code (skills, hooks, MCP)}
     \item \href{https://code.claude.com/docs/en/memory}{CLAUDE.md reference}
     \item \href{https://code.claude.com/docs/en/hooks}{Hooks guide}
-    \item \href{https://www-cdn.anthropic.com/4396730ed190e691a3712cf2fd6bfe35509deca2.pdf}{AI fluency: Key Terminology Cheat Sheet}
     \item \href{https://code.claude.com/docs/en/sub-agents}{Subagents guide}
-    \item \href{https://www.anthropic.com/engineering/building-effective-agents}{Building effective agents (blog)}
+    \item \href{https://status.claude.com}{status.claude.com} --- check if Claude is online
+    \item \href{https://huggingface.co/spaces/Xenova/the-tokenizer-playground}{Tokenizer Playground} --- understand how tokenizers work
+    \item \href{https://computerhistory.org/stories/chatbots-decoded/}{Chatbots Decoded} --- Computer History Museum exhibit on the history of chatbots and language models
+    \item \href{https://code.claude.com/docs/en/prompt-library}{Prompt Library} --- inspiration for how to prompt
   \end{itemize}
 
   \end{multicols}
