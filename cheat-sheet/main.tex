@@ -15,7 +15,7 @@
 \colorlet{CodGray}{artefact-haiti}
 
 
-\setlength{\parindent}{0pt}
+% \setlength{\parindent}{0pt}
 \setcounter{secnumdepth}{0}
 \pagenumbering{gobble}
 \qrset{height=1cm}
@@ -28,49 +28,46 @@
   
   \section{Key Concepts}
 
-  \subsection{AI, Machine Learning, and Deep Learning}
+  Here we arrange terminology to build a mental model of Claude ecosystem.
+  
+  The terms below trace the ideas behind Claude Code, from foundational AI concepts to the agent loop it runs.
 
-  \begin{center}
-  \resizebox{0.75\columnwidth}{!}{%
-    \begin{tikzpicture}[
-      nestbox/.style={rounded corners=6pt, line width=0.6pt, draw=artefact-haiti!40!white},
-    ]
-      \def\aiw{2.6}  \def\aih{1.5}
-      \def\mlw{1.85} \def\mlh{1.0}
-      \def\dlw{1.25} \def\dlh{0.42}
-      % Outer box: AI
-      \draw[nestbox] (-\aiw,-\aih) rectangle (\aiw,\aih);
-      \node[anchor=north west, font=\scriptsize] at (-\aiw+0.12,\aih-0.12)
-        {Artificial intelligence (AI)};
-      % Middle box: Machine learning
-      \draw[nestbox] (-\mlw,-\mlh) rectangle (\mlw,\mlh);
-      \node[anchor=north west, font=\scriptsize] at (-\mlw+0.12,\mlh-0.12)
-        {Machine learning};
-      % Inner box: Deep learning
-      \draw[nestbox] (-\dlw,-\dlh) rectangle (\dlw,\dlh);
-      \node[font=\scriptsize] at (0,0) {Deep learning};
-    \end{tikzpicture}%
-  }
-  \end{center}
+  Claude Code is a coding tool that reads your codebase, edits files, runs commands, and integrates with your development tools --- all driven by an AI that plans and acts on its own.
 
-  \textbf{Deep learning} is a subcategory of machine learning focused on implementing deep neural networks. \textbf{Machine learning} is a subcategory of AI concerned with algorithms that learn from data. \textbf{AI} is the broader concept of machines performing tasks that typically require human intelligence.
+  {\small\textbf{AI} is the field of creating computer systems capable of performing tasks that usually require human intelligence.
+  Claude Code is an AI system that reasons, plans, and acts on your codebase autonomously.\textsuperscript{\hyperlink{ref1}{[1]}}
 
-  {\scriptsize [1]}
+  \textbf{Machine learning} is a subfield of AI that enables computers to learn from data and make predictions or decisions without being explicitly programmed.
+  It is the technique used to train Claude on vast amounts of text and code.\textsuperscript{\hyperlink{ref1}{[1]}}
+
+  \textbf{Deep learning} is a subfield of machine learning that stacks many layers of simple computations, loosely inspired by the brain, to recognise complex patterns.
+  It is the specific architecture that gives Claude the ability to understand and generate language and code.\textsuperscript{\hyperlink{ref1}{[1]}}
+
+  \textbf{LLM} is a deep learning model trained on so much text and code that it learns grammar, facts, and reasoning from patterns alone --- without anyone writing the rules.
+  Claude is the LLM at the core of Claude Code.\textsuperscript{\hyperlink{ref1}{[1]}}
+
+  \textbf{Augmented LLM} is an LLM extended with tools, access to external information, and memory.
+  It is the foundation that allows Claude Code to read files, run commands, and act on the world rather than just respond.\textsuperscript{\hyperlink{ref3}{[3]}}
+
+  \textbf{Agentic workflow} is a scripted sequence of LLM calls where each step is written out in advance by a programmer.
+  It is useful when the task structure is known in advance and each step can be predefined.\textsuperscript{\hyperlink{ref3}{[3]}}
+
+  \textbf{Agent} is a setup where the LLM decides which tools to use and in what order, rather than following a fixed script written by a programmer.
+  Claude Code operates as an agent: it plans and executes steps on its own.\textsuperscript{\hyperlink{ref3}{[3]}}
+
+  \textbf{Agentic loop} is the repeating execution cycle of Claude Code: \textit{gather context}, \textit{take action}, \textit{verify results} --- repeated until the task is complete or you intervene.\textsuperscript{\hyperlink{ref4}{[4]}}
+
+  \textbf{MCP} is a standard protocol for connecting agents to external tools, data sources, and services.
+  It is how Claude Code integrates with databases, APIs, and tools like Figma or Notion through a single interface.\textsuperscript{\hyperlink{ref3}{[3]}}
+
+  \textbf{Harness} is everything you configure to control how Claude Code behaves: CLAUDE.md, hooks, skills, and MCP.
+  Together they give Claude the knowledge, rules, and capabilities it needs for your specific project.\textsuperscript{\hyperlink{ref2}{[2]}}}
 
   \begin{center}
     % \includegraphics[width=\columnwidth]{resources/claude_harness.png}
     \includestandalone[width=\columnwidth]{harness}\\[2pt]
     {\scriptsize \textbf{The Claude Code harness} \href{https://claude.com/blog/how-claude-code-works-in-large-codebases-best-practices-and-where-to-start}{[2]}}
   \end{center}
-
-
-  \textbf{Agent} --- A system where an LLM dynamically directs its own processes and tool usage to accomplish tasks autonomously. \href{https://www.anthropic.com/engineering/building-effective-agents}{{\footnotesize[blog]}}
-
-  \textbf{Agentic workflow} --- Code (not the LLM) determines the execution path, but calls an LLM to do portions of the work.
-
-  \textbf{MCP (Model Context Protocol)} --- Inspired by the Language Server Protocol; a common interface for tools, prompts, and data resources connecting to LLMs.
-
-  \textbf{Agentic loop} --- Each turn cycles through three phases: \textit{gather context} (read files, search), \textit{take action} (edit, run commands), and \textit{verify results} (check output, run tests). Phases repeat until the task is complete; you can interrupt at any point to steer Claude.
 
   \begin{center}
   \resizebox{\columnwidth}{!}{%
@@ -137,10 +134,10 @@
   \textbf{Session commands} {\footnotesize(inside Claude Code)}
 
   {\small\begin{tabular}{@{}ll}
-    \texttt{/help} & Show available commands \\
-    \texttt{/clear} & Reset conversation context \\
+    \texttt{/help} & Show help and available commands \\
+    \texttt{/clear} & Start a new session with empty context; previous session stays on disk \\
     \texttt{/exit} or Ctrl+D & Exit Claude Code \\
-    \texttt{/rename} & Name the current session \\
+    \texttt{/rename} & \\
     \texttt{/rewind} & Restore to a checkpoint \\
     \texttt{/compact [focus]} & Compress conversation history \\
     \texttt{/btw "question"} & Side question (not stored) \\
@@ -266,8 +263,10 @@
 
   \section{References}
   \begin{itemize}[noitemsep, topsep=2pt, leftmargin=*]
-    \item[{[1]}] \href{https://learning.oreilly.com/library/view/build-a-large/9781633437166/}{\textit{Build a Large Language Model (From Scratch)}} by \href{https://learning.oreilly.com/search/?query=author\%3A\%22Sebastian+Raschka\%22\&sort=relevance\&highlight=true}{Sebastian Raschka}, Manning Publications (2024).
-    \item[{[2]}] \href{https://claude.com/blog/how-claude-code-works-in-large-codebases-best-practices-and-where-to-start}{\textit{How Claude Code works in large codebases: best practices and where to start}} --- Anthropic Blog.
+    \item[{\hypertarget{ref1}{}[1]}] \href{https://learning.oreilly.com/library/view/build-a-large/9781633437166/}{\textit{Build a Large Language Model (From Scratch)}} by \href{https://learning.oreilly.com/search/?query=author\%3A\%22Sebastian+Raschka\%22\&sort=relevance\&highlight=true}{Sebastian Raschka}, Manning Publications (2024).
+    \item[{\hypertarget{ref2}{}[2]}] \href{https://claude.com/blog/how-claude-code-works-in-large-codebases-best-practices-and-where-to-start}{\textit{How Claude Code works in large codebases: best practices and where to start}} --- Anthropic Blog.
+    \item[{\hypertarget{ref3}{}[3]}] \href{https://www.anthropic.com/engineering/building-effective-agents}{\textit{Building effective agents}} --- Anthropic Engineering Blog.
+    \item[{\hypertarget{ref4}{}[4]}] \href{https://code.claude.com/docs/en/how-claude-code-works}{\textit{How Claude Code works}} --- Claude Code Docs.
   \end{itemize}
 
   \section{Resources}
