@@ -18,7 +18,6 @@ A hands-on workshop to learn Claude Code from beginner to intermediate, built ar
 
 ## Prerequisites
 
-- Python 3.11+
 - [uv](https://docs.astral.sh/uv/) installed (`curl -LsSf https://astral.sh/uv/install.sh | sh`)
 - [Claude Code](https://code.claude.com/docs/) installed and authenticated
 - A terminal (macOS, Linux, or WSL on Windows)

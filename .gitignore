@@ -37,5 +37,4 @@ FACILITATOR.md
 *.aux
 *.log
 *.out
-main.pdf
-harness.pdf
+*.pdf
